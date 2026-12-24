@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Bài viết Máy Tính Hoàng Hải</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bài viết, mẹo dùng máy và tin từ tiệm Máy Tính Hoàng Hải, 10 Ngân Sơn, Hải Dương.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
+<link rel="stylesheet" href="kieu.css">
+<style>article{max-width:760px;margin:auto}article h1{font-size:clamp(30px,5vw,46px);margin:6px 0 20px}article>img{width:100%;border-radius:8px;margin-bottom:26px}.nd{font-size:17px;line-height:1.7;overflow-wrap:anywhere}.nd p,.nd ul,.nd ol{margin:0 0 16px}.nd h2{font-size:26px;margin:32px 0 12px}.nd h3{margin:26px 0 10px}.nd img{border-radius:8px;margin:20px auto}.nd blockquote{margin:20px 0;padding:14px 20px;background:var(--nen2);border-radius:8px}article time{color:var(--mo)}article .hang{margin-top:30px}main{min-height:50vh}</style>
+</head><body>
+<header><div class="w"><a class="logo" href="index.html"><i>HH</i>Máy Tính Hoàng Hải</a>
+<nav aria-label="Mục trang"><a href="index.html#anh-that">Ảnh thật</a><a href="index.html#mau-may">Mẫu máy</a><a href="bai-viet.html">Bài viết</a><a href="index.html#sua-may">Sửa máy</a><a href="index.html#dia-chi">Địa chỉ</a></nav>
+<a class="nut cam" href="tel:0934393404">0934.393.404</a></div></header>
+<main><section><div class="w" id="cho"><p>Đang tải bài viết…</p></div></section></main>
+<footer id="dia-chi"><div class="w"><div><h2>10 Ngân Sơn, Hải Dương</h2><p>Gọi trước để tiệm chuẩn bị sẵn máy cho anh chị xem.</p><div class="hang"><a class="nut trang" href="https://www.google.com/maps/search/?api=1&query=10+Ng%C3%A2n+S%C6%A1n%2C+H%E1%BA%A3i+D%C6%B0%C6%A1ng">Chỉ đường</a><a class="nut trang" href="https://www.facebook.com/haiquyenitc">Facebook</a></div></div>
+<div><a class="so" href="tel:0934393404">0934.393.404</a><p>Gọi hoặc nhắn Zalo cùng số này</p></div></div></footer>
+<div class="day"><a class="nut cam" href="tel:0934393404">Gọi tiệm</a><a class="nut trang" href="https://zalo.me/0934393404">Nhắn Zalo</a></div>
+<script src="thu-vien/purify.min.js"></script>
+<script src="chung.js"></script>
+<script>(async()=>{const s=new URLSearchParams(location.search).get('b'),c=$('cho');
+try{if(s){const[b]=await lay('bai_viet','select=*&trang_thai=eq.dang&slug=eq.'+encodeURIComponent(s));
+if(!b){c.innerHTML='<h2>Không tìm thấy bài này</h2><p style="margin:14px 0 24px">Bài có thể đã được gỡ.</p><a class="nut cam" href="bai-viet.html">Xem các bài khác</a>';return}
+document.title=b.tieu_de+' – Máy Tính Hoàng Hải';document.querySelector('meta[name=description]').content=b.tom_tat;
+c.innerHTML=`<article><time>${ngay(b.dang_luc)}${b.chuyen_muc?', '+esc(b.chuyen_muc):''}</time><h1>${esc(b.tieu_de)}</h1>${b.anh_bia?`<img src="${anhUrl(b.anh_bia)}" alt="">`:''}<div class="nd">${DOMPurify.sanitize(b.noi_dung,SACH)}</div><div class="hang"><a class="nut cam" href="https://zalo.me/0934393404">Nhắn Zalo hỏi tiệm</a><a class="nut vienx" href="bai-viet.html">Các bài khác</a></div></article>`}
+else{const d=await lay('bai_viet','select=tieu_de,slug,tom_tat,anh_bia,dang_luc&trang_thai=eq.dang&order=dang_luc.desc&limit=200');
+c.innerHTML='<h1 style="font-size:clamp(30px,5vw,46px)">Bài viết</h1>'+(d.length?`<div class="tin">${d.map(theBai).join('')}</div>`:'<p style="margin-top:16px">Tiệm chưa đăng bài nào.</p>')}}
+catch{c.innerHTML='<h2>Chưa tải được bài viết</h2><p style="margin-top:14px">Anh chị thử tải lại trang, hoặc gọi 0934.393.404.</p>'}})()</script></body></html>

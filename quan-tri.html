@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Quản trị web Hoàng Hải</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
+<link rel="stylesheet" href="kieu.css">
+<style>
+[hidden]{display:none!important}main{padding-block:28px 80px}header nav button{background:none;border:0;border-bottom:3px solid transparent;color:#fff;font:500 16px "Be Vietnam Pro",sans-serif;min-height:48px;padding:0 4px;cursor:pointer}header nav button[aria-current=true]{border-color:var(--cam);font-weight:600}
+header nav{display:flex!important}@media(max-width:760px){header .w{flex-wrap:wrap;gap:0 16px;padding-block:8px 0}header nav{order:3;width:100%;justify-content:space-between}}
+.nho2{min-height:40px;padding:0 14px;font-size:15px}.do{background:none;border:1.5px solid light-dark(#b3261e,#ff9d94);color:light-dark(#b3261e,#ff9d94)}
+label{display:grid;gap:5px;font-weight:500;font-size:15px}input,select,textarea{width:100%;min-height:48px;border:1.5px solid var(--vien);border-radius:8px;background:var(--bg);color:var(--ink);font:16px "Be Vietnam Pro",sans-serif;padding:10px 12px}input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--cam)}
+.vao{max-width:440px;margin:6vh auto}.vao form{display:grid;gap:16px;margin:22px 0}.ghi{font-size:14px;color:var(--mo);font-weight:400}
+.dauds{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}.dauds h1,.sua h1{font-size:30px;width:100%}.dauds label{flex:1 1 180px}
+.ds{list-style:none;margin:0;padding:0;border:1px solid var(--vien);border-radius:8px}.ds li{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto;gap:8px 16px;align-items:center;padding:12px 14px;border-top:1px solid var(--vien)}.ds li:first-child{border:0}.ds img,.ds svg{width:88px;height:62px;object-fit:cover;border-radius:6px;background:var(--nen2);display:block}.ds .ve figcaption{display:none}.ds b{font-weight:600}.ds span{display:block;color:var(--mo);font-size:14px}.ds .nuts{display:flex;gap:8px;flex-wrap:wrap}
+.the2{font-size:13px!important;padding:3px 10px;border-radius:20px;background:var(--nen2);color:var(--ink)!important;white-space:nowrap}.the2.x{background:#0a2f86;color:#fff!important}.the2.c{background:var(--cam);color:#160a02!important}
+@media(max-width:760px){.ds li{grid-template-columns:88px minmax(0,1fr)}.ds .the2{justify-self:start}.ds .nuts{grid-column:1/-1}}
+.sua form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:20px}.sua form>*{grid-column:span 2}.sua .r{grid-column:1/-1}.sua .n{grid-column:span 3}@media(max-width:760px){.sua form>*{grid-column:span 3}.sua .n{grid-column:1/-1}}
+.anhs{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.anhs figure{margin:0;width:130px}.anhs img{width:130px;height:130px;object-fit:cover;border-radius:8px}.anhs button{width:100%;margin-top:6px;padding:0 6px;font-size:14px}
+.cc{display:flex;flex-wrap:wrap;gap:6px;border:1.5px solid var(--vien);border-bottom:0;border-radius:8px 8px 0 0;padding:8px;background:var(--nen2);position:sticky;top:64px;z-index:2}.cc button{min-height:40px;min-width:44px;border:0;border-radius:6px;background:var(--bg);color:var(--ink);font:500 15px "Be Vietnam Pro",sans-serif;padding:0 12px;cursor:pointer;flex:none}@media(max-width:760px){.cc{flex-wrap:nowrap;overflow-x:auto;top:104px}}
+#nd{min-height:340px;border:1.5px solid var(--vien);border-radius:0 0 8px 8px;padding:16px 18px;font-size:17px;line-height:1.7;overflow-wrap:anywhere}#nd:empty::before{content:"Viết nội dung ở đây…";color:var(--mo)}#nd p{margin:0 0 14px}#nd h2{font-size:26px;margin:22px 0 10px}#nd h3{margin:18px 0 8px}#nd img{max-width:min(100%,520px);border-radius:8px;margin:12px 0}#nd blockquote{margin:14px 0;padding:12px 18px;background:var(--nen2);border-radius:8px}
+#bao{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#131a35;color:#fff;padding:12px 20px;border-radius:8px;z-index:20;max-width:calc(100vw - 32px);border:1px solid #fff3}#bao.loi{background:#8f1d16}
+#thubao{background:var(--cam);color:#160a02;text-align:center;padding:8px 16px;font-weight:500}.trongds{padding:36px 16px;text-align:center;color:var(--mo)}
+</style></head><body>
+<header><div class="w"><a class="logo" href="index.html"><i>HH</i>Quản trị web</a>
+<nav id="menu" aria-label="Mục quản trị" hidden><button data-tab="may">Máy</button><button data-tab="bai">Bài viết</button><button data-tab="nguoi">Tài khoản</button></nav></div></header>
+<div id="thubao" hidden>Đang dùng thử: thay đổi không lưu lại, tải lại trang là mất.</div>
+<main><div class="w">
+<section class="vao" id="vao" style="padding:0" hidden><h1 style="font-size:32px" id="vaoten">Đăng nhập quản trị</h1>
+<form id="fvao"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Mật khẩu<input id="mk" type="password" autocomplete="current-password" minlength="8" required></label><button class="nut cam" id="nutvao">Đăng nhập</button></form>
+<p class="ghi" id="vaoghi"></p><div class="hang" style="margin-top:14px"><button class="nut vienx nho2" id="doi" type="button">Lần đầu: tạo mật khẩu</button><button class="nut vienx nho2" id="thu" type="button" hidden>Dùng thử, không lưu</button></div></section>
+<div id="khung"></div></div></main>
+<dialog id="hop" aria-labelledby="hopten"><form method="dialog"><h3 id="hopten"></h3><p id="hoptin" style="margin:12px 0 18px"></p><input id="hopo" aria-labelledby="hopten" style="margin-bottom:18px"><div class="hang"><button class="nut" id="hopco" value="co"></button><button class="nut vienx" value="" formnovalidate>Thôi</button></div></form></dialog>
+<div id="bao" role="status" hidden></div>
+
+<script src="thu-vien/supabase.js"></script><script src="thu-vien/purify.min.js"></script><script src="du-phong.js"></script><script src="chung.js"></script>
+<script>{
+const sb=supabase.createClient(SB_URL,SB_KEY), khung=$('khung');
+let kho, tab='may', may=[], bai=[], ban=false, toi='';
+const DAU='/object/public/anh/';
+
+/* ---------- Kho dữ liệu: thật (Supabase) và dùng thử (trong bộ nhớ) ---------- */
+const kq=r=>{if(r.error)throw r.error;return r.data};
+const that={
+ ds:async(b,x)=>kq(await sb.from(b).select('*').order(x)),
+ luu:async(b,d)=>{const{id,...v}=d;const r=id?await sb.from(b).update(v).eq('id',id).select():await sb.from(b).insert(v).select();const k=kq(r);if(!k.length)throw new Error('khongquyen');return k[0]},
+ xoa:async(b,cot,id)=>{const k=kq(await sb.from(b).delete().eq(cot,id).select());if(!k.length)throw new Error('khongquyen')},
+ tai:async(blob,thu)=>{const ten=thu+'/'+crypto.randomUUID()+'.jpg';kq(await sb.storage.from('anh').upload(ten,blob,{contentType:'image/jpeg',cacheControl:'31536000'}));return sb.storage.from('anh').getPublicUrl(ten).data.publicUrl},
+ boanh:async us=>{const p=us.filter(u=>u.startsWith(SB_URL)&&u.includes(DAU)).map(u=>decodeURIComponent(u.split(DAU)[1]));if(p.length)await sb.storage.from('anh').remove(p)}};
+const thuKho=()=>{let n=0;const moi=()=>'thu'+(++n),nay=()=>new Date().toISOString();
+ const D={may:DU_PHONG.map((m,i)=>({...m,id:moi(),trang_thai:'dang_ban',thu_tu:i+1,sua_luc:nay()})),bai_viet:[{id:moi(),tieu_de:'Bài mẫu: 5 việc nên làm khi mua laptop cũ',slug:'bai-mau',chuyen_muc:'Mẹo hay',tom_tat:'Bài ví dụ để anh thử sửa, xoá.',noi_dung:'<p>Đây là bài mẫu trong chế độ dùng thử.</p><h2>Kiểm tra pin</h2><p>Mở máy, rút sạc và xem thời lượng.</p>',anh_bia:'',trang_thai:'nhap',dang_luc:null,sua_luc:nay()}],quan_tri:[{email:'thu@vidu.vn',ten:'Dùng thử'}]};
+ return{ds:async(b,x)=>D[b].map(m=>({...m})).sort((a,c)=>x==='thu_tu'?a.thu_tu-c.thu_tu:0),luu:async(b,d)=>{if(d.id)Object.assign(D[b].find(x=>x.id===d.id),d,{sua_luc:nay()});else{if(b==='bai_viet'&&D[b].some(x=>x.slug===d.slug))throw{code:'23505'};d={...d,id:moi(),sua_luc:nay()};D[b].push(d)}return d},xoa:async(b,c,id)=>{D[b]=D[b].filter(x=>x[c]!==id)},tai:async b=>URL.createObjectURL(b),boanh:async()=>{}}};
+
+/* ---------- Tiện ích ---------- */
+let hen;const bao=(t,loi)=>{const b=$('bao');b.textContent=t;b.className=loi?'loi':'';b.hidden=false;clearTimeout(hen);hen=setTimeout(()=>b.hidden=true,loi?7000:3000)};
+const loi=e=>{console.error(e);const m=String(e?.message||'');bao(/Invalid login/i.test(m)?'Sai email hoặc mật khẩu.':/not confirmed/i.test(m)?'Email chưa xác nhận. Mở hộp thư, bấm link xác nhận rồi đăng nhập lại.':/already registered/i.test(m)?'Email này đã có tài khoản, bấm Đăng nhập.':/rate limit|security purposes/i.test(m)?'Thử quá nhiều lần, chờ một lúc rồi làm lại.':/khongquyen|row-level|permission/i.test(m)?'Tài khoản này không có quyền sửa.':/JWT|session/i.test(m)?'Phiên đăng nhập hết hạn, tải lại trang rồi đăng nhập.':/fetch|network/i.test(m)?'Không kết nối được máy chủ. Kiểm tra mạng rồi bấm lại, nội dung vẫn còn đây.':e?.code==='23505'?'Mục này đã có rồi.':'Chưa làm được: '+(m||'lỗi lạ'),1)};
+const hoi=(ten,tin,nut,o)=>new Promise(x=>{$('hopten').textContent=ten;$('hoptin').textContent=tin;$('hoptin').hidden=!tin;$('hopco').textContent=nut;$('hopco').className='nut '+(o===undefined?'do':'cam');$('hopo').hidden=o===undefined;$('hopo').value=o||'';const h=$('hop');h.returnValue='';h.onclose=()=>x(h.returnValue==='co'?(o===undefined?true:$('hopo').value.trim()):null);h.showModal()});
+const chay=async(nut,f)=>{const n=nut.textContent;nut.disabled=true;nut.textContent='Đang làm…';try{await f()}catch(e){loi(e)}nut.disabled=false;nut.textContent=n};
+const nho=async f=>{if(!/^image\//.test(f.type))throw new Error('File '+f.name+' không phải ảnh');let b;try{b=await createImageBitmap(f)}catch{throw new Error('không đọc được ảnh '+f.name+', hãy dùng ảnh JPG hoặc PNG')}const k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);return new Promise(x=>c.toBlob(x,'image/jpeg',.84))};
+const slug=s=>bo(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80).replace(/-$/,'')||'bai';
+const sach=h=>DOMPurify.sanitize(h,SACH);
+const raChu=h=>{const d=document.createElement('div');d.innerHTML=sach(h).replace(/<br>/g,'\n').replace(/<li>/g,'• ').replace(/<\/(p|h2|h3|li|blockquote)>/g,'\n$&');return d.textContent.replace(/\n{3,}/g,'\n\n').trim()};
+const anhTrong=h=>[...new DOMParser().parseFromString(h,'text/html').images].map(i=>i.getAttribute('src'));
+const roi=async()=>!ban||await hoi('Bỏ phần đang sửa?','Nội dung chưa lưu sẽ mất.','Bỏ, không lưu');
+addEventListener('beforeunload',e=>{if(ban)e.preventDefault()});
+const mo=async t=>{tab=t;ban=false;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t));try{if(t==='may'){may=await kho.ds('may','thu_tu');dsMay()}else if(t==='bai'){bai=await kho.ds('bai_viet','tao_luc');bai.reverse();dsBai()}else await nguoi()}catch(e){loi(e)}scrollTo(0,0)};
+
+/* ---------- Máy ---------- */
+const TT={dang_ban:['Đang bán','x'],het_hang:['Hết hàng','c'],an:['Đang ẩn','']};
+const dsMay=()=>{khung.innerHTML=`<div class="dauds"><h1>Máy đang có trên web</h1><label>Tìm máy<input id="q" type="search" placeholder="Tên, chip…"></label><label>Trạng thái<select id="tt"><option value="">Tất cả</option>${Object.entries(TT).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></label><button class="nut cam" id="them">Thêm máy</button></div><p class="ghi" id="dem2" style="margin-bottom:8px"></p><ul class="ds" id="l"></ul>`;
+ const ve=()=>{const q=bo($('q').value).split(/\s+/).filter(Boolean),t=$('tt').value,d=may.filter(m=>(!t||m.trang_thai===t)&&q.every(x=>bo(m.ten+' '+cauHinh(m)).includes(x)));$('dem2').textContent=d.length+' máy, khách chỉ thấy máy "Đang bán"';
+ $('l').innerHTML=d.map(m=>`<li>${m.anh[0]?`<img src="${anhUrl(m.anh[0])}" alt="">`:`<div class="ve">${voLaptop(m)}</div>`}<div><b>${esc(m.ten)}</b><span>${esc(cauHinh(m))}</span></div><span class="the2 ${TT[m.trang_thai][1]}">${TT[m.trang_thai][0]}</span><div class="nuts"><button class="nut vienx nho2" data-v="sua" data-id="${m.id}">Sửa</button><button class="nut vienx nho2" data-v="doi" data-id="${m.id}">${m.trang_thai==='dang_ban'?'Hết hàng':'Bán lại'}</button><button class="nut do nho2" data-v="xoa" data-id="${m.id}">Xoá</button></div></li>`).join('')||'<li class="trongds" style="display:block">Không có máy nào khớp.</li>'};
+ $('q').oninput=$('tt').onchange=ve;$('them').onclick=()=>suaMay();ve();
+ $('l').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const m=may.find(x=>x.id===b.dataset.id);
+  if(b.dataset.v==='sua')suaMay(m);
+  else if(b.dataset.v==='doi')chay(b,async()=>{const t=m.trang_thai==='dang_ban'?'het_hang':'dang_ban';await kho.luu('may',{id:m.id,trang_thai:t});m.trang_thai=t;ve();bao(t==='dang_ban'?'Máy đã hiện lại trên web':'Đã gỡ khỏi web, máy vẫn còn trong danh sách')});
+  else hoi('Xoá '+m.ten+'?','Xoá luôn cả ảnh, không lấy lại được. Nếu chỉ bán hết, nên bấm "Hết hàng".','Xoá hẳn').then(x=>x&&chay(b,async()=>{await kho.xoa('may','id',m.id);await kho.boanh(m.anh);may=may.filter(y=>y!==m);ve();bao('Đã xoá')}))}};
+const suaMay=m=>{const c=m||{ten:'',hang:'',chip:'',ram:8,o_cung:256,man:14,do_phan_giai:'Full HD',card:'',luu_y:'',anh:[],noi_bat:false,trang_thai:'dang_ban',thu_tu:Math.min(1,...may.map(x=>x.thu_tu))-1};let anh=c.anh.map(u=>({u}));
+ const o=(id,t,v,x='')=>`<label>${t}<input id="${id}" value="${esc(v??'')}" ${x}></label>`;
+ khung.innerHTML=`<div class="sua"><h1>${m?'Sửa máy':'Thêm máy mới'}</h1><form id="f"><label class="n">Tên máy<input id="ten" value="${esc(c.ten)}" required maxlength="200" placeholder="Ví dụ: Dell Latitude 7390"></label><label class="n">Hãng<input id="hang" value="${esc(c.hang)}" list="hs" placeholder="Để trống thì lấy chữ đầu của tên"><datalist id="hs"><option>Dell<option>HP<option>Lenovo<option>Asus<option>Acer</datalist></label>
+ ${o('chip','Chip',c.chip,'placeholder="i5-8250U"')}${o('ram','RAM (GB)',c.ram,'type="number" min="1" step="1"')}${o('o_cung','SSD (GB)',c.o_cung,'type="number" min="1" step="1"')}${o('man','Màn hình (inch)',c.man,'type="number" min="5" max="30" step="0.1"')}${o('dpg','Độ phân giải',c.do_phan_giai)}${o('card','Card rời (nếu có)',c.card)}
+ <label class="r">Lưu ý cho khách<textarea id="luuy" rows="2" placeholder="Ví dụ: bàn phím Nhật, vỏ xước nhẹ">${esc(c.luu_y)}</textarea></label>
+ <div class="r"><b style="font-weight:600">Ảnh máy</b><p class="ghi">Ảnh đầu tiên là ảnh đại diện. Ảnh tự thu nhỏ trước khi tải lên. Tránh ảnh lộ số sê-ri.</p><div class="anhs" id="anhs"></div><label style="margin-top:12px">Thêm ảnh<input id="fa" type="file" accept="image/*" multiple></label></div>
+ <label>Trạng thái<select id="tt">${Object.entries(TT).map(([k,v])=>`<option value="${k}" ${k===c.trang_thai?'selected':''}>${v[0]}</option>`).join('')}</select></label>${o('thutu','Thứ tự (số nhỏ đứng trước)',c.thu_tu,'type="number" step="1" required')}
+ <label class="r" style="display:flex;align-items:center;gap:10px"><input id="noibat" type="checkbox" ${c.noi_bat?'checked':''}>Đưa lên khung ảnh lớn ở đầu trang (cần có ảnh)</label>
+ <div class="r hang"><button class="nut cam" id="luu">Lưu máy</button><button class="nut vienx" id="ve" type="button">Quay lại</button></div></form></div>`;
+ const veAnh=()=>{$('anhs').innerHTML=anh.map((a,i)=>`<figure><img src="${anhUrl(a.u)}" alt="Ảnh ${i+1}">${i?`<button class="nut vienx nho2" type="button" data-d="${i}">Lên đầu</button>`:''}<button class="nut do nho2" type="button" data-x="${i}">Bỏ ảnh</button></figure>`).join('')};veAnh();
+ $('anhs').onclick=e=>{const b=e.target.closest('button');if(!b)return;ban=true;if(b.dataset.x)anh.splice(b.dataset.x,1);else anh.unshift(anh.splice(b.dataset.d,1)[0]);veAnh()};
+ $('fa').onchange=async e=>{ban=true;for(const f of [...e.target.files])try{const b=await nho(f);anh.push({u:URL.createObjectURL(b),b})}catch(x){loi(x)}e.target.value='';veAnh()};
+ $('f').oninput=()=>ban=true;$('ve').onclick=async()=>{if(await roi()){ban=false;dsMay()}};
+ $('f').onsubmit=e=>{e.preventDefault();chay($('luu'),async()=>{for(const a of anh)if(a.b){a.u=await kho.tai(a.b,'may');delete a.b}
+  const so=i=>$(i).value===''?null:Number($(i).value),ten=$('ten').value.trim();
+  const d={ten,hang:$('hang').value.trim()||ten.split(' ')[0],chip:$('chip').value.trim(),ram:so('ram'),o_cung:so('o_cung'),man:so('man'),do_phan_giai:$('dpg').value.trim(),card:$('card').value.trim(),luu_y:$('luuy').value.trim(),anh:anh.map(a=>a.u),noi_bat:$('noibat').checked,trang_thai:$('tt').value,thu_tu:so('thutu')};if(m)d.id=m.id;
+  await kho.luu('may',d);await kho.boanh(c.anh.filter(u=>!d.anh.includes(u)));await mo('may');bao('Đã lưu, web đã cập nhật')})};scrollTo(0,0)};
+
+/* ---------- Bài viết ---------- */
+const ttBai=b=>b.trang_thai==='nhap'?['Bản nháp','']:new Date(b.dang_luc)>new Date()?['Hẹn '+new Date(b.dang_luc).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),'c']:['Đã đăng','x'];
+const dsBai=()=>{khung.innerHTML=`<div class="dauds"><h1>Bài viết</h1><label>Tìm bài<input id="q" type="search" placeholder="Tiêu đề, chuyên mục…"></label><label>Trạng thái<select id="tt"><option value="">Tất cả</option><option value="nhap">Bản nháp</option><option value="dang">Đã đăng, hẹn giờ</option></select></label><button class="nut cam" id="them">Viết bài mới</button></div><ul class="ds" id="l"></ul>`;
+ const ve=()=>{const q=bo($('q').value).split(/\s+/).filter(Boolean),t=$('tt').value,d=bai.filter(b=>(!t||b.trang_thai===t)&&q.every(x=>bo(b.tieu_de+' '+b.chuyen_muc).includes(x)));
+ $('l').innerHTML=d.map(b=>{const t=ttBai(b);return`<li>${b.anh_bia?`<img src="${anhUrl(b.anh_bia)}" alt="">`:'<svg viewBox="0 0 88 62" aria-hidden="true"><path d="M26 14h36v5H26zM26 26h36v3H26zM26 34h36v3H26zM26 42h22v3H26z" fill="currentColor" opacity=".35"/></svg>'}<div><b>${esc(b.tieu_de)}</b><span>${esc([b.chuyen_muc,'sửa '+ngay(b.sua_luc)].filter(Boolean).join(', '))}</span></div><span class="the2 ${t[1]}">${t[0]}</span><div class="nuts"><button class="nut vienx nho2" data-v="sua" data-id="${b.id}">Sửa</button>${t[0]==='Đã đăng'?`<a class="nut vienx nho2" href="bai-viet.html?b=${b.slug}" target="_blank">Xem</a>`:''}<button class="nut vienx nho2" data-v="chep" data-id="${b.id}">Chép chữ</button><button class="nut do nho2" data-v="xoa" data-id="${b.id}">Xoá</button></div></li>`}).join('')||'<li class="trongds" style="display:block">Chưa có bài nào. Bấm "Viết bài mới" để bắt đầu.</li>'};
+ $('q').oninput=$('tt').onchange=ve;$('them').onclick=()=>suaBai();ve();
+ $('l').onclick=e=>{const n=e.target.closest('[data-v]');if(!n)return;const b=bai.find(x=>x.id===n.dataset.id);
+  if(n.dataset.v==='sua')suaBai(b);
+  else if(n.dataset.v==='chep')navigator.clipboard.writeText(b.tieu_de+'\n\n'+raChu(b.noi_dung)+'\n\nMáy Tính Hoàng Hải, 10 Ngân Sơn, Hải Dương\nGọi/Zalo 0934.393.404').then(()=>bao('Đã chép, dán vào Facebook hoặc Zalo'),()=>bao('Trình duyệt không cho chép',1));
+  else hoi('Xoá bài "'+b.tieu_de+'"?','Xoá luôn cả ảnh trong bài, không lấy lại được. Muốn tạm gỡ thì mở bài và chuyển về nháp.','Xoá hẳn').then(x=>x&&chay(n,async()=>{await kho.xoa('bai_viet','id',b.id);await kho.boanh([b.anh_bia,...anhTrong(b.noi_dung)].filter(Boolean));bai=bai.filter(y=>y!==b);ve();bao('Đã xoá')}))}};
+const suaBai=b=>{const c=b||{tieu_de:'',chuyen_muc:'',tom_tat:'',noi_dung:'',anh_bia:'',trang_thai:'nhap',dang_luc:null};let bia=c.anh_bia?{u:c.anh_bia}:null;const tam=new Map(),dang=c.trang_thai==='dang';
+ const gio=t=>{if(!t)return'';const d=new Date(t);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+ khung.innerHTML=`<div class="sua"><h1>${b?'Sửa bài':'Viết bài mới'}</h1><form id="f"><label class="r">Tiêu đề<input id="td" value="${esc(c.tieu_de)}" required maxlength="300"></label>
+ <label class="n">Chuyên mục<input id="cm" value="${esc(c.chuyen_muc)}" list="cms" placeholder="Ví dụ: Mẹo hay, Khuyến mãi"><datalist id="cms">${[...new Set(bai.map(x=>x.chuyen_muc).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label><label class="n">Ngày giờ đăng (để trống là đăng ngay)<input id="gio" type="datetime-local" value="${gio(c.dang_luc)}"></label>
+ <label class="r">Tóm tắt (hiện ở danh sách bài)<textarea id="tt2" rows="2" maxlength="300" placeholder="Để trống thì lấy câu đầu của bài">${esc(c.tom_tat)}</textarea></label>
+ <div class="r"><b style="font-weight:600">Ảnh bìa</b><div class="anhs" id="bia"></div><label style="margin-top:8px">Chọn ảnh bìa<input id="fb" type="file" accept="image/*"></label></div>
+ <div class="r"><b style="font-weight:600" id="ndt">Nội dung</b><div class="cc" id="cc" style="margin-top:6px" role="toolbar" aria-label="Định dạng"><button type="button" data-c="bold"><b>Đậm</b></button><button type="button" data-c="italic"><i>Nghiêng</i></button><button type="button" data-c="h2">Mục lớn</button><button type="button" data-c="h3">Mục nhỏ</button><button type="button" data-c="p">Chữ thường</button><button type="button" data-c="insertUnorderedList">Danh sách</button><button type="button" data-c="insertOrderedList">Đánh số</button><button type="button" data-c="link">Gắn link</button><button type="button" data-c="anh">Chèn ảnh</button><button type="button" data-c="undo">Hoàn tác</button></div><div id="nd" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ndt">${sach(c.noi_dung)}</div><input id="fi" type="file" accept="image/*" hidden></div>
+ <div class="r hang"><button class="nut cam" id="dangbai" value="dang">${dang?'Cập nhật bài':'Đăng bài'}</button><button class="nut vienx" id="nhap" value="nhap">${dang?'Gỡ xuống, về nháp':'Lưu nháp'}</button><button class="nut vienx" id="ve" type="button">Quay lại</button></div></form></div>`;
+ const nd=$('nd');document.execCommand('defaultParagraphSeparator',false,'p');
+ const veBia=()=>{$('bia').innerHTML=bia?`<figure style="width:240px"><img style="width:240px;height:150px" src="${anhUrl(bia.u)}" alt="Ảnh bìa"><button class="nut do nho2" type="button">Bỏ ảnh bìa</button></figure>`:''};veBia();
+ $('bia').onclick=e=>{if(e.target.closest('button')){bia=null;ban=true;veBia()}};
+ $('fb').onchange=async e=>{try{const x=await nho(e.target.files[0]);bia={u:URL.createObjectURL(x),b:x};ban=true;veBia()}catch(x){loi(x)}e.target.value=''};
+ let vung;const giu=()=>{const s=getSelection();if(s.rangeCount&&nd.contains(s.anchorNode))vung=s.getRangeAt(0).cloneRange()},tra=()=>{nd.focus();const s=getSelection();s.removeAllRanges();if(vung)s.addRange(vung);else{const r=document.createRange();r.selectNodeContents(nd);r.collapse(false);s.addRange(r)}};
+ nd.onkeyup=nd.onmouseup=nd.onblur=giu;nd.onfocus=()=>{if(!nd.innerHTML.trim()){nd.innerHTML='<p><br></p>';getSelection().collapse(nd.firstChild,0)}};
+ $('cc').onmousedown=e=>e.preventDefault();
+ $('cc').onclick=async e=>{const k=e.target.closest('button')?.dataset.c;if(!k)return;ban=true;
+  if(k==='anh'){giu();$('fi').click();return}
+  if(k==='link'){giu();if(!vung||vung.collapsed){bao('Bôi đen chữ cần gắn link trước đã',1);return}const l=await hoi('Gắn link','Dán địa chỉ trang vào đây.','Gắn','https://');if(l&&l!=='https://'){tra();document.execCommand('createLink',false,/^(https?:|tel:|mailto:)/i.test(l)?l:'https://'+l)}return}
+  if(document.activeElement!==nd)tra();if(/^(h2|h3|p)$/.test(k))document.execCommand('formatBlock',false,k);else document.execCommand(k)};
+ $('fi').onchange=async e=>{try{const x=await nho(e.target.files[0]),u=URL.createObjectURL(x);tam.set(u,x);tra();document.execCommand('insertHTML',false,`<img src="${u}" alt=""><p><br></p>`)}catch(x){loi(x)}e.target.value=''};
+ nd.onpaste=e=>{e.preventDefault();const h=e.clipboardData.getData('text/html'),t=e.clipboardData.getData('text/plain');
+  const ra=/<(p|h[1-6]|li)[\s>]/i.test(h)?DOMPurify.sanitize(h.replace(/<(\/?)h1/gi,'<$1h2').replace(/<(\/?)h[4-6]/gi,'<$1h3'),{...SACH,ALLOWED_TAGS:SACH.ALLOWED_TAGS.filter(x=>x!=='img')}):t.split(/\n\s*\n/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');
+  document.execCommand('insertHTML',false,/\n/.test(t)?ra:esc(t));ban=true};
+ nd.ondrop=e=>e.preventDefault();
+ $('f').oninput=()=>ban=true;$('ve').onclick=async()=>{if(await roi()){ban=false;dsBai()}};
+ $('f').onsubmit=e=>{e.preventDefault();const tt=e.submitter?.value||'nhap',chu=nd.textContent.trim();
+  if(tt==='dang'&&!chu){bao('Bài chưa có nội dung',1);nd.focus();return}
+  chay(e.submitter||$('nhap'),async()=>{if(bia?.b)bia={u:await kho.tai(bia.b,'bai')};
+   for(const i of nd.querySelectorAll('img')){const u=i.getAttribute('src');if(tam.has(u)){const m=await kho.tai(tam.get(u),'bai');i.src=m;tam.delete(u)}}
+   const td=$('td').value.trim(),g=$('gio').value,d={tieu_de:td,chuyen_muc:$('cm').value.trim(),tom_tat:$('tt2').value.trim()||raChu(nd.innerHTML).replace(/\s+/g,' ').slice(0,157).replace(/(.{150}).+/,'$1…'),noi_dung:sach(nd.innerHTML),anh_bia:bia?.u||'',trang_thai:tt,dang_luc:g?new Date(g).toISOString():tt==='dang'?new Date().toISOString():null};
+   if(b)d.id=b.id;else d.slug=slug(td);
+   try{await kho.luu('bai_viet',d)}catch(x){if(x?.code!=='23505'||b)throw x;d.slug+='-'+Date.now().toString(36).slice(-5);await kho.luu('bai_viet',d)}
+   const con=[d.anh_bia,...anhTrong(d.noi_dung)];await kho.boanh([c.anh_bia,...anhTrong(c.noi_dung)].filter(u=>u&&!con.includes(u)));
+   await mo('bai');bao(tt==='nhap'?'Đã lưu nháp, khách chưa thấy':new Date(d.dang_luc)>new Date()?'Đã hẹn giờ, bài tự hiện đúng giờ':'Đã đăng bài lên web')})};scrollTo(0,0)};
+
+/* ---------- Tài khoản ---------- */
+const nguoi=async()=>{const d=await kho.ds('quan_tri','email');khung.innerHTML=`<div class="dauds"><h1>Tài khoản quản trị</h1><p class="ghi" style="width:100%">Người trong danh sách này được thêm, sửa, xoá máy và bài viết. Thêm email xong, người đó mở trang này, bấm "Lần đầu: tạo mật khẩu".</p><label>Email<input id="em" type="email"></label><label>Tên<input id="tn"></label><button class="nut cam" id="them">Thêm người</button></div><ul class="ds" id="l">${d.map(x=>`<li style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(x.ten||x.email)}</b><span>${esc(x.email)}</span></div>${x.email===toi?'<span class="the2 x">Đang đăng nhập</span>':`<button class="nut do nho2" data-e="${esc(x.email)}">Bỏ quyền</button>`}</li>`).join('')}</ul><div class="hang" style="margin-top:22px"><button class="nut vienx" id="dmk">Đổi mật khẩu của tôi</button><button class="nut vienx" id="ra">Đăng xuất</button></div>`;
+ $('them').onclick=e=>{const em=$('em').value.trim().toLowerCase();if(!$('em').checkValidity()||!em){bao('Email chưa đúng',1);return}chay(e.target,async()=>{if(kho===that)kq(await sb.from('quan_tri').insert({email:em,ten:$('tn').value.trim()}));else await kho.luu('quan_tri',{email:em,ten:$('tn').value.trim()});await nguoi();bao('Đã thêm')})};
+ $('l').onclick=e=>{const n=e.target.closest('[data-e]');if(n)hoi('Bỏ quyền của '+n.dataset.e+'?','Người này sẽ không sửa được web nữa.','Bỏ quyền').then(x=>x&&chay(n,async()=>{await kho.xoa('quan_tri','email',n.dataset.e);await nguoi()}))};
+ $('ra').onclick=async()=>{if(kho===that)await sb.auth.signOut();location.reload()};
+ $('dmk').onclick=async()=>{if(kho!==that){bao('Chế độ dùng thử không có mật khẩu');return}$('hopo').type='password';const p=await hoi('Đổi mật khẩu','Ít nhất 8 ký tự.','Đổi mật khẩu','');$('hopo').type='text';if(p===null)return;if(p.length<8){bao('Mật khẩu cần ít nhất 8 ký tự',1);return}try{kq(await sb.auth.updateUser({password:p}));bao('Đã đổi mật khẩu')}catch(e){loi(e)}}};
+
+/* ---------- Vào, ra ---------- */
+$('menu').onclick=async e=>{const t=e.target.dataset.tab;if(t&&await roi())mo(t)};
+const vaoTrong=async k=>{kho=k;$('vao').hidden=true;$('menu').hidden=false;await mo('may')};
+const kiem=async()=>{const{data:{session:s}}=await sb.auth.getSession();if(!s){$('vao').hidden=false;return}
+ toi=s.user.email.toLowerCase();const r=await sb.from('quan_tri').select('email');if(r.error){$('vao').hidden=false;loi(r.error);return}
+ if(!r.data.length){await sb.auth.signOut();$('vao').hidden=false;$('vaoghi').textContent='Email '+toi+' chưa được cấp quyền. Nhờ người quản trị thêm email này rồi đăng nhập lại.';return}await vaoTrong(that)};
+let taoMoi=false;$('doi').onclick=()=>{taoMoi=!taoMoi;$('vaoten').textContent=taoMoi?'Tạo mật khẩu lần đầu':'Đăng nhập quản trị';$('nutvao').textContent=taoMoi?'Tạo tài khoản':'Đăng nhập';$('doi').textContent=taoMoi?'Đã có mật khẩu: đăng nhập':'Lần đầu: tạo mật khẩu';$('mk').autocomplete=taoMoi?'new-password':'current-password';$('vaoghi').textContent=taoMoi?'Dùng đúng email đã được cấp quyền. Mật khẩu ít nhất 8 ký tự.':''};
+$('fvao').onsubmit=e=>{e.preventDefault();const email=$('email').value.trim().toLowerCase(),password=$('mk').value;chay($('nutvao'),async()=>{if(taoMoi){const d=kq(await sb.auth.signUp({email,password}));$('mk').value='';if(d.session){await kiem();return}$('vaoghi').textContent='Đã gửi thư xác nhận tới '+email+'. Mở thư, bấm link xác nhận (trang hiện ra có thể báo lỗi, không sao), rồi quay lại đây đăng nhập.'}else{kq(await sb.auth.signInWithPassword({email,password}));$('mk').value='';await kiem()}})};
+$('thu').hidden=!(location.protocol==='file:'||location.hash==='#thu');$('thu').onclick=()=>{toi='thu@vidu.vn';$('thubao').hidden=false;vaoTrong(thuKho())};
+kiem().catch(e=>{$('vao').hidden=false;loi(e)});
+}</script></body></html>
